@@ -3,3 +3,7 @@
 .assetsignore
 README.md
 wrangler.jsonc
+src
+.wrangler
+.dev.vars
+.gitignore
