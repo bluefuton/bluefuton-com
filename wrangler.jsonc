@@ -1,11 +1,18 @@
 {
-  // Static site: serve the repo root as assets, no Worker script needed.
+  // Static site served from the repo root, plus a small Worker for the contact form.
   "name": "bluefuton-com",
+  "main": "src/worker.js",
   "compatibility_date": "2026-09-26",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
   },
+  // The recipient is the CONTACT_TO secret, so it stays out of this public repo.
+  "send_email": [
+    { "name": "EMAIL", "allowed_sender_addresses": ["contact-form@bluefuton.com"] }
+  ],
   // Required for branch/PR preview builds (wrangler preview).
-  // Assets stay top-level; there are no bindings to override.
+  // Deliberately no bindings: previews are public, so they can't send email.
   "previews": {}
 }
